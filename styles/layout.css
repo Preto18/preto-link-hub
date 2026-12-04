@@ -118,19 +118,20 @@ button {
   position: relative;
   z-index: var(--z-base);
   width: 100%;
-  max-width: 1040px;
+  max-width: 1140px;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-4) var(--space-8);
+  padding: var(--space-4) var(--space-4) var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 880px) {
   .hub-shell {
-    padding: var(--space-6) var(--space-6) var(--space-8);
-    gap: var(--space-5);
+    padding: 0.65rem var(--space-6) 0.75rem;
+    gap: var(--space-2);
+    justify-content: space-between;
   }
 }
 
@@ -200,21 +201,29 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
+}
+
+@media (min-width: 880px) {
+  .hub-main {
+    justify-content: center;
+    gap: var(--space-3);
+  }
 }
 
 /* 2-Column Asymmetric Split Layout */
 .split-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
+  gap: var(--space-5);
   align-items: start;
 }
 
 @media (min-width: 880px) {
   .split-grid {
-    grid-template-columns: minmax(330px, 380px) 1fr;
-    gap: var(--space-6);
+    grid-template-columns: minmax(330px, 370px) 1fr;
+    gap: var(--space-5);
+    align-items: stretch;
   }
 }
 
@@ -224,19 +233,12 @@ button {
   gap: var(--space-3);
 }
 
-@media (min-width: 880px) {
-  .profile-column {
-    position: sticky;
-    top: var(--space-6);
-  }
-}
-
 /* Editorial Profile Panel */
 .profile-panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
   background: rgba(14, 20, 32, 0.9);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -250,7 +252,7 @@ button {
 }
 
 .avatar-editorial {
-  width: 96px;
+  width: 88px;
   aspect-ratio: 4 / 5;
   flex-shrink: 0;
   border-radius: 12px;
@@ -259,9 +261,9 @@ button {
   background: var(--bg-void);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 880px) {
   .avatar-editorial {
-    width: 108px;
+    width: 92px;
   }
 }
 
@@ -336,9 +338,9 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 112px;
-  padding: var(--space-4);
+  gap: var(--space-3);
+  min-height: 92px;
+  padding: 0.85rem var(--space-4);
   background: rgba(14, 20, 32, 0.9);
   border: 1px solid rgba(186, 202, 224, 0.16);
   border-radius: var(--radius-lg);
@@ -535,9 +537,20 @@ button {
 }
 
 .projects-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: var(--space-3);
+}
+
+@media (min-width: 880px) {
+  .projects-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .projects-list .project-card:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .project-card {
@@ -545,8 +558,9 @@ button {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: var(--space-4);
   background: rgba(14, 20, 32, 0.92);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -598,7 +612,7 @@ button {
 
 .project-title {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -607,7 +621,8 @@ button {
 .project-summary {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
 .project-tech-list {
@@ -634,7 +649,7 @@ button {
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
-  padding-top: var(--space-3);
+  padding-top: 0.65rem;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -643,11 +658,11 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-4);
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
   border-radius: var(--radius-md);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -692,7 +707,16 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 2.75rem;
-  margin-top: var(--space-1);
+  margin-top: 0;
+}
+
+@media (min-width: 880px) {
+  .tech-section {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-4);
+    padding-top: 0;
+  }
 }
 
 .tech-heading {
@@ -806,7 +830,21 @@ button {
   color: var(--accent-teal);
 }
 
-/* Modal */
+@media (min-width: 880px) {
+  .project-card {
+    gap: 0.45rem;
+    padding: 0.85rem var(--space-4);
+  }
+
+  .project-actions {
+    padding-top: 0.5rem;
+  }
+
+  .project-actions .btn-primary,
+  .project-actions .btn-secondary {
+    min-height: 36px;
+  }
+}
 .modal-backdrop {
   position: fixed;
   inset: 0;
