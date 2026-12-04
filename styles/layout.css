@@ -521,6 +521,122 @@ button {
   background: rgba(45, 212, 191, 0.22);
 }
 
+/* Socials Section (under Email) */
+.socials-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.socials-heading {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.socials-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+}
+
+@media (max-width: 420px) {
+  .socials-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.social-item {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  background: rgba(14, 20, 32, 0.9);
+  border: 1px solid rgba(186, 202, 224, 0.16);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(3, 6, 12, 0.9);
+  transition: border-color var(--duration-fast) var(--ease-out-expo),
+              background-color var(--duration-fast) var(--ease-out-expo),
+              transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.social-item-wide {
+  grid-column: 1 / -1;
+}
+
+.social-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.social-item:hover {
+  border-color: var(--border-accent);
+  background: rgba(20, 28, 44, 0.95);
+  transform: translateY(-1px);
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  flex-shrink: 0;
+}
+
+.social-icon svg,
+.social-trail svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.social-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.social-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.social-value {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.social-trail {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.social-item:hover .social-trail {
+  color: var(--accent-teal);
+}
+
 /* Right Column — Projects Always Visible */
 .projects-column {
   display: flex;

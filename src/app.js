@@ -22,6 +22,8 @@ const dom = {
   langToggle: document.getElementById("lang-toggle"),
   profileHero: document.getElementById("profile-hero"),
   linksList: document.getElementById("links-list"),
+  socialsHeading: document.getElementById("socials-heading"),
+  socialsList: document.getElementById("socials-list"),
   projectsHeading: document.getElementById("projects-heading"),
   projectsGrid: document.getElementById("projects-grid"),
   techHeading: document.getElementById("tech-heading"),
@@ -72,6 +74,7 @@ function renderChrome() {
   dom.skipLink.textContent = strings.skipLink;
   dom.shareBtn.setAttribute("aria-label", strings.shareBtn);
   dom.shareIcon.innerHTML = ICONS.share;
+  dom.socialsHeading.textContent = strings.socialsHeading;
   dom.projectsHeading.textContent = strings.projectsHeading;
   dom.techHeading.textContent = strings.techHeading;
   dom.modalClose.setAttribute("aria-label", strings.modalClose);
@@ -173,6 +176,54 @@ function renderLinks() {
             <span class="pill-sub">${escapeHtml(link.displayUrl)}</span>
           </div>
         </a>
+      `;
+    })
+    .join("");
+}
+
+function renderSocials() {
+  const lang = state.lang;
+
+  dom.socialsList.innerHTML = SITE_DATA.socials
+    .map((item) => {
+      const iconSvg = ICONS[item.icon] || ICONS.globe;
+      const isPhone = item.id === "phone";
+      const wideClass = isPhone ? " social-item-wide" : "";
+
+      if (item.kind === "external") {
+        return `
+          <a
+            class="social-item${wideClass}"
+            data-spotlight
+            href="${escapeHtml(item.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="social-icon">${iconSvg}</span>
+            <span class="social-copy">
+              <span class="social-label">${escapeHtml(item.label[lang])}</span>
+              <span class="social-value">${escapeHtml(item.value)}</span>
+            </span>
+            <span class="social-trail">${ICONS.arrowUpRight}</span>
+          </a>
+        `;
+      }
+
+      return `
+        <button
+          type="button"
+          class="social-item${wideClass}"
+          data-spotlight
+          data-copy-social="${escapeHtml(item.value)}"
+          data-social-label="${escapeHtml(item.label[lang])}"
+        >
+          <span class="social-icon">${iconSvg}</span>
+          <span class="social-copy">
+            <span class="social-label">${escapeHtml(item.label[lang])}</span>
+            <span class="social-value">${escapeHtml(item.value)}</span>
+          </span>
+          <span class="social-trail">${ICONS.copy}</span>
+        </button>
       `;
     })
     .join("");
@@ -387,6 +438,7 @@ function renderAll() {
   renderChrome();
   renderProfile();
   renderLinks();
+  renderSocials();
   renderProjects();
   renderTechnologies();
 }
@@ -412,6 +464,16 @@ function bindEvents() {
     if (copyBtn) {
       const strings = t();
       copyText(copyBtn.dataset.copyEmail, strings.emailCopied, strings.emailCopyFailed);
+    }
+  });
+
+  dom.socialsList.addEventListener("click", (event) => {
+    const copyBtn = event.target.closest("[data-copy-social]");
+    if (copyBtn) {
+      const strings = t();
+      const label = copyBtn.dataset.socialLabel || "";
+      const value = copyBtn.dataset.copySocial || "";
+      copyText(value, strings.copiedValue(label, value), strings.copyFailedValue(value));
     }
   });
 

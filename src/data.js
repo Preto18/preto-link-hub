@@ -54,6 +54,31 @@ export const SITE_DATA = {
     }
   ],
 
+  socials: [
+    {
+      id: "instagram",
+      kind: "external",
+      icon: "instagram",
+      label: { es: "Instagram", en: "Instagram" },
+      value: "@mateo.preto",
+      url: "https://instagram.com/mateo.preto"
+    },
+    {
+      id: "discord",
+      kind: "copy",
+      icon: "discord",
+      label: { es: "Discord", en: "Discord" },
+      value: "preto18"
+    },
+    {
+      id: "phone",
+      kind: "copy",
+      icon: "phone",
+      label: { es: "Teléfono", en: "Phone" },
+      value: "+54 9 2477 xxxx-xx"
+    }
+  ],
+
   projects: [
     {
       id: "comedor-eest1",
@@ -162,6 +187,7 @@ export const SITE_DATA = {
     es: {
       skipLink: "Ir al contenido principal",
       linksHeading: "Enlaces principales",
+      socialsHeading: "Redes sociales",
       projectsHeading: "Proyectos Destacados",
       projectsHint: "comedor.eest1.edu.ar · Preto Coaching · NPX",
       techHeading: "Tecnologías",
@@ -174,6 +200,8 @@ export const SITE_DATA = {
       linkCopied: "Enlace de la página copiado",
       emailCopied: "Email copiado: mateopreto971@gmail.com",
       emailCopyFailed: "No se pudo copiar; usa mateopreto971@gmail.com",
+      copiedValue: (label, value) => `${label} copiado: ${value}`,
+      copyFailedValue: (value) => `No se pudo copiar; usa ${value}`,
       modalClose: "Cerrar ventana",
       modalHighlights: "Puntos clave",
       modalStack: "Stack aplicado"
@@ -181,6 +209,7 @@ export const SITE_DATA = {
     en: {
       skipLink: "Skip to main content",
       linksHeading: "Main links",
+      socialsHeading: "Socials",
       projectsHeading: "Featured Projects",
       projectsHint: "comedor.eest1.edu.ar · Preto Coaching · NPX",
       techHeading: "Technologies",
@@ -193,6 +222,8 @@ export const SITE_DATA = {
       linkCopied: "Page link copied to clipboard",
       emailCopied: "Email copied: mateopreto971@gmail.com",
       emailCopyFailed: "Clipboard unavailable; use mateopreto971@gmail.com",
+      copiedValue: (label, value) => `${label} copied: ${value}`,
+      copyFailedValue: (value) => `Clipboard unavailable; use ${value}`,
       modalClose: "Close dialog",
       modalHighlights: "Key highlights",
       modalStack: "Stack used"
