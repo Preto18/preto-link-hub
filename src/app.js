@@ -1,7 +1,6 @@
 import { SITE_DATA } from "./data.js";
 import { ICONS, TECH_ICONS } from "./icons.js";
 import { initAnimatedBackground } from "./background.js";
-import { mountLineSpiral } from "./line-spiral.js";
 import { runDecryptedText, bindSpotlightGroup, initTechDock } from "./effects.js";
 
 const STORAGE_LANG_KEY = "preto_hub_lang";
@@ -17,7 +16,7 @@ const state = {
 };
 
 const dom = {
-  spiralBg: document.getElementById("line-spiral-bg"),
+  bgCanvas: document.getElementById("bg-canvas"),
   skipLink: document.getElementById("skip-link"),
   shareBtn: document.getElementById("share-btn"),
   shareIcon: document.getElementById("share-icon"),
@@ -474,28 +473,7 @@ function bindEvents() {
 }
 
 function initBackground() {
-  const spiral = mountLineSpiral(dom.spiralBg, {
-    colors: ["#eef2f7", "#2dd4bf", "#d4a94d"],
-    lines: 5,
-    layers: 3,
-    twist: 1,
-    speed: 1,
-    spin: 0.2,
-    streaks: 0.6,
-    glow: 0.55,
-    fade: 0.2,
-    opacity: 0.85,
-    mouseInteraction: true,
-    clickBurst: true
-  });
-
-  if (!spiral.supported && dom.spiralBg) {
-    const fallbackCanvas = document.createElement("canvas");
-    fallbackCanvas.className = "bg-canvas";
-    fallbackCanvas.setAttribute("aria-hidden", "true");
-    dom.spiralBg.appendChild(fallbackCanvas);
-    initAnimatedBackground(fallbackCanvas);
-  }
+  initAnimatedBackground(dom.bgCanvas);
 }
 
 function initApp() {
