@@ -7,12 +7,12 @@
     <title>Preto — Desarrollador Web, C++ &amp; IA</title>
     <meta
       name="description"
-      content="Presentación personal de Preto: sitio web, portafolio, GitHub, email, proyectos destacados y stack tecnológico."
+      content="Presentación personal de Preto: sitio web, GitHub, email, proyectos destacados y stack tecnológico."
     />
     <meta property="og:title" content="Preto — Desarrollador Web, C++ &amp; IA" />
     <meta
       property="og:description"
-      content="Sitio web, portafolio, GitHub, email, proyectos destacados y tecnologías."
+      content="Sitio web, GitHub, email, proyectos destacados y tecnologías."
     />
     <meta property="og:type" content="website" />
     <link
@@ -58,33 +58,17 @@
       </header>
 
       <main id="main-content" class="hub-main">
-        <section class="profile-hero" id="profile-hero" aria-label="Perfil"></section>
+        <div class="split-grid">
+          <aside class="profile-column" aria-label="Perfil y enlaces">
+            <section class="profile-panel" id="profile-hero" aria-label="Perfil"></section>
+            <section class="links-grid" id="links-list" aria-label="Enlaces principales"></section>
+          </aside>
 
-        <section class="links-stack" aria-label="Enlaces principales">
-          <div class="links-list" id="links-list"></div>
-
-          <div class="projects-accordion">
-            <button
-              type="button"
-              class="pill-row accordion-trigger"
-              id="projects-toggle"
-              data-spotlight
-              aria-expanded="false"
-              aria-controls="projects-panel"
-            >
-              <span class="pill-icon" id="projects-folder-icon"></span>
-              <span class="pill-center">
-                <span class="pill-label" id="projects-heading">Proyectos Destacados</span>
-                <span class="pill-sub" id="projects-hint">comedor.eest1.edu.ar · Preto Coaching · NPX</span>
-              </span>
-              <span class="pill-trail accordion-chevron" id="projects-chevron-icon"></span>
-            </button>
-
-            <div class="projects-panel" id="projects-panel" hidden>
-              <div class="projects-drawer" id="projects-grid"></div>
-            </div>
-          </div>
-        </section>
+          <section class="projects-column" id="projects" aria-labelledby="projects-heading">
+            <h2 class="section-heading" id="projects-heading">Proyectos Destacados</h2>
+            <div class="projects-list" id="projects-grid"></div>
+          </section>
+        </div>
 
         <section id="technologies" class="tech-section" aria-labelledby="tech-heading">
           <h2 class="tech-heading" id="tech-heading">Tecnologías</h2>

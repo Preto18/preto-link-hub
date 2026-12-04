@@ -7,7 +7,6 @@ const STORAGE_LANG_KEY = "preto_hub_lang";
 
 const state = {
   lang: loadInitialLang(),
-  projectsOpen: false,
   activeModalId: null,
   lastTriggerEl: null,
   toastTimer: null,
@@ -23,12 +22,7 @@ const dom = {
   langToggle: document.getElementById("lang-toggle"),
   profileHero: document.getElementById("profile-hero"),
   linksList: document.getElementById("links-list"),
-  projectsToggle: document.getElementById("projects-toggle"),
-  projectsFolderIcon: document.getElementById("projects-folder-icon"),
   projectsHeading: document.getElementById("projects-heading"),
-  projectsHint: document.getElementById("projects-hint"),
-  projectsChevronIcon: document.getElementById("projects-chevron-icon"),
-  projectsPanel: document.getElementById("projects-panel"),
   projectsGrid: document.getElementById("projects-grid"),
   techHeading: document.getElementById("tech-heading"),
   techDock: document.getElementById("tech-dock"),
@@ -78,10 +72,7 @@ function renderChrome() {
   dom.skipLink.textContent = strings.skipLink;
   dom.shareBtn.setAttribute("aria-label", strings.shareBtn);
   dom.shareIcon.innerHTML = ICONS.share;
-  dom.projectsFolderIcon.innerHTML = ICONS.folder;
   dom.projectsHeading.textContent = strings.projectsHeading;
-  dom.projectsHint.textContent = strings.projectsHint;
-  dom.projectsChevronIcon.innerHTML = ICONS.chevronDown;
   dom.techHeading.textContent = strings.techHeading;
   dom.modalClose.setAttribute("aria-label", strings.modalClose);
   dom.modalCloseIcon.innerHTML = ICONS.close;
@@ -103,25 +94,25 @@ function renderProfile() {
   }
 
   dom.profileHero.innerHTML = `
-    <div class="avatar-circle">
-      <img
-        src="${escapeHtml(profile.avatar)}"
-        alt="${escapeHtml(profile.alias)}"
-        width="120"
-        height="120"
-      />
-    </div>
-    <div class="profile-identity">
-      <div class="profile-title-wrap">
+    <div class="profile-header-row">
+      <div class="avatar-editorial">
+        <img
+          src="${escapeHtml(profile.avatar)}"
+          alt="${escapeHtml(profile.alias)}"
+          width="108"
+          height="135"
+        />
+      </div>
+      <div class="profile-identity">
         <h1 class="profile-name">${escapeHtml(profile.alias)}</h1>
         <span class="profile-handle">${escapeHtml(profile.handle)}</span>
+        <p class="profile-role" id="profile-role">
+          <span class="sr-only">${escapeHtml(roleText)}</span>
+          <span class="profile-role-visual" aria-hidden="true">${escapeHtml(roleText)}</span>
+        </p>
       </div>
-      <p class="profile-role" id="profile-role">
-        <span class="sr-only">${escapeHtml(roleText)}</span>
-        <span class="profile-role-visual" aria-hidden="true">${escapeHtml(roleText)}</span>
-      </p>
-      <p class="profile-bio">${escapeHtml(profile.bio[lang])}</p>
     </div>
+    <p class="profile-bio">${escapeHtml(profile.bio[lang])}</p>
   `;
 
   const roleVisual = dom.profileHero.querySelector(".profile-role-visual");
@@ -138,17 +129,9 @@ function renderLinks() {
 
       if (link.kind === "email") {
         return `
-          <div class="pill-row email-pill-row" data-spotlight data-link-id="${escapeHtml(link.id)}">
-            <span class="pill-icon">${iconSvg}</span>
-            <button
-              type="button"
-              class="email-copy-trigger"
-              data-copy-email="${escapeHtml(link.email)}"
-            >
-              <span class="pill-label">${escapeHtml(link.label[lang])}</span>
-              <span class="pill-sub">${escapeHtml(link.displayUrl)}</span>
-            </button>
-            <div class="email-actions-trail">
+          <div class="link-card link-card-email" data-spotlight data-link-id="${escapeHtml(link.id)}">
+            <div class="link-card-top">
+              <span class="pill-icon">${iconSvg}</span>
               <a
                 class="email-mini-btn"
                 href="${escapeHtml(link.url)}"
@@ -157,25 +140,38 @@ function renderLinks() {
                 ${escapeHtml(strings.sendEmailBtn)}
               </a>
             </div>
+            <div class="email-row-body">
+              <button
+                type="button"
+                class="email-copy-trigger"
+                data-copy-email="${escapeHtml(link.email)}"
+              >
+                <span class="pill-label">${escapeHtml(link.label[lang])}</span>
+                <span class="pill-sub">${escapeHtml(link.displayUrl)}</span>
+              </button>
+              <span class="pill-trail" aria-hidden="true">${ICONS.copy}</span>
+            </div>
           </div>
         `;
       }
 
       return `
         <a
-          class="pill-row"
+          class="link-card"
           data-spotlight
           href="${escapeHtml(link.url)}"
           target="_blank"
           rel="noopener noreferrer"
           data-link-id="${escapeHtml(link.id)}"
         >
-          <span class="pill-icon">${iconSvg}</span>
-          <span class="pill-center">
+          <div class="link-card-top">
+            <span class="pill-icon">${iconSvg}</span>
+            <span class="pill-trail">${ICONS.arrowUpRight}</span>
+          </div>
+          <div class="link-card-body">
             <span class="pill-label">${escapeHtml(link.label[lang])}</span>
             <span class="pill-sub">${escapeHtml(link.displayUrl)}</span>
-          </span>
-          <span class="pill-trail">${ICONS.arrowUpRight}</span>
+          </div>
         </a>
       `;
     })
@@ -265,12 +261,6 @@ function renderTechnologies() {
     .join("");
 
   state.cleanupDock = initTechDock(dom.techDock);
-}
-
-function setProjectsOpen(nextOpen) {
-  state.projectsOpen = Boolean(nextOpen);
-  dom.projectsToggle.setAttribute("aria-expanded", state.projectsOpen ? "true" : "false");
-  dom.projectsPanel.hidden = !state.projectsOpen;
 }
 
 function openProjectModal(projectId, triggerEl) {
@@ -425,10 +415,6 @@ function bindEvents() {
     }
   });
 
-  dom.projectsToggle.addEventListener("click", () => {
-    setProjectsOpen(!state.projectsOpen);
-  });
-
   dom.projectsGrid.addEventListener("click", (event) => {
     const openBtn = event.target.closest("[data-open-project]");
     if (openBtn) {
@@ -468,14 +454,10 @@ function bindEvents() {
   });
 }
 
-function initBackground() {
-  initAnimatedBackground(dom.bgCanvas);
-}
-
 function initApp() {
-  initBackground();
+  initAnimatedBackground(dom.bgCanvas);
   renderAll();
-  bindSpotlightGroup(document.querySelector(".links-stack"));
+  bindSpotlightGroup(document.querySelector(".split-grid"));
   bindEvents();
 }
 
