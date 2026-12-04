@@ -176,8 +176,7 @@ export const SITE_DATA = {
       emailCopyFailed: "No se pudo copiar; usa mateopreto971@gmail.com",
       modalClose: "Cerrar ventana",
       modalHighlights: "Puntos clave",
-      modalStack: "Stack aplicado",
-      footerNote: "Preto · Argentina"
+      modalStack: "Stack aplicado"
     },
     en: {
       skipLink: "Skip to main content",
@@ -196,8 +195,7 @@ export const SITE_DATA = {
       emailCopyFailed: "Clipboard unavailable; use mateopreto971@gmail.com",
       modalClose: "Close dialog",
       modalHighlights: "Key highlights",
-      modalStack: "Stack used",
-      footerNote: "Preto · Argentina"
+      modalStack: "Stack used"
     }
   }
 };

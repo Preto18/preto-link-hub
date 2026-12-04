@@ -32,8 +32,6 @@ const dom = {
   projectsGrid: document.getElementById("projects-grid"),
   techHeading: document.getElementById("tech-heading"),
   techDock: document.getElementById("tech-dock"),
-  footerIcon: document.getElementById("footer-icon"),
-  footerNote: document.getElementById("footer-note"),
   modalBackdrop: document.getElementById("project-modal"),
   modalPanel: document.querySelector(".modal-panel"),
   modalDomain: document.getElementById("modal-domain"),
@@ -85,8 +83,6 @@ function renderChrome() {
   dom.projectsHint.textContent = strings.projectsHint;
   dom.projectsChevronIcon.innerHTML = ICONS.chevronDown;
   dom.techHeading.textContent = strings.techHeading;
-  dom.footerIcon.innerHTML = ICONS.zap;
-  dom.footerNote.textContent = strings.footerNote;
   dom.modalClose.setAttribute("aria-label", strings.modalClose);
   dom.modalCloseIcon.innerHTML = ICONS.close;
   dom.toastIcon.innerHTML = ICONS.check;

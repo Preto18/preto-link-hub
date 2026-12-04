@@ -804,25 +804,6 @@ button {
   color: var(--accent-teal);
 }
 
-/* Footer */
-.hub-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding-top: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-}
-
-.hub-footer svg {
-  width: 14px;
-  height: 14px;
-  color: var(--accent-bright);
-}
-
 /* Modal */
 .modal-backdrop {
   position: fixed;
