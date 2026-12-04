@@ -475,15 +475,15 @@ function bindEvents() {
 
 function initBackground() {
   const spiral = mountLineSpiral(dom.spiralBg, {
-    colors: ["#f2f6f4", "#6ee7b7", "#10b981"],
+    colors: ["#eef2f7", "#2dd4bf", "#d4a94d"],
     lines: 5,
     layers: 3,
     twist: 1,
     speed: 1,
     spin: 0.2,
     streaks: 0.6,
-    glow: 0.6,
-    fade: 0.18,
+    glow: 0.55,
+    fade: 0.2,
     opacity: 0.85,
     mouseInteraction: true,
     clickBurst: true

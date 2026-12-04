@@ -71,11 +71,11 @@ export function initAnimatedBackground(canvas) {
       }
 
       if (isAccentLine) {
-        ctx.strokeStyle = "rgba(52, 211, 153, 0.18)";
+        ctx.strokeStyle = "rgba(212, 169, 77, 0.22)";
         ctx.lineWidth = 1.15;
       } else {
         const alpha = 0.045 + Math.sin(ratio * Math.PI) * 0.045;
-        ctx.strokeStyle = `rgba(226, 236, 231, ${alpha.toFixed(3)})`;
+        ctx.strokeStyle = `rgba(186, 202, 224, ${alpha.toFixed(3)})`;
         ctx.lineWidth = 1;
       }
       ctx.stroke();

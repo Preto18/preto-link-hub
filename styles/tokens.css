@@ -1,25 +1,27 @@
 :root {
   color-scheme: dark;
 
-  /* OLED Terminal Palette (high contrast, foreground-tinted neutrals) */
-  --bg-void: #000000;
-  --bg-surface: #070a09;
-  --bg-surface-hover: #0c1210;
-  --bg-surface-elevated: #0f1613;
-  --bg-chip: #0c110f;
+  /* Midnight Navy, Warm Gold & Cyan Palette */
+  --bg-void: #080c14;
+  --bg-surface: #0e1420;
+  --bg-surface-hover: #141c2c;
+  --bg-surface-elevated: #111826;
+  --bg-chip: #131b2b;
 
-  --border-subtle: rgba(232, 240, 236, 0.11);
-  --border-strong: rgba(232, 240, 236, 0.22);
-  --border-accent: rgba(16, 185, 129, 0.55);
+  --border-subtle: rgba(186, 202, 224, 0.12);
+  --border-strong: rgba(186, 202, 224, 0.24);
+  --border-accent: rgba(212, 169, 77, 0.58);
 
-  --text-primary: #f2f6f4;
-  --text-secondary: #a8b7af;
-  --text-muted: #7f9087;
+  --text-primary: #eef2f7;
+  --text-secondary: #9fb0c7;
+  --text-muted: #7889a3;
 
-  --accent: #10b981;
-  --accent-bright: #34d399;
-  --accent-soft: rgba(16, 185, 129, 0.12);
-  --on-accent: #02140d;
+  --accent: #c99b3b;
+  --accent-bright: #e3b859;
+  --accent-soft: rgba(212, 169, 77, 0.14);
+  --accent-teal: #2dd4bf;
+  --accent-teal-soft: rgba(45, 212, 191, 0.13);
+  --on-accent: #090d16;
 
   /* Typography */
   --font-sans: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
@@ -41,9 +43,9 @@
 
   --container-max: 1120px;
 
-  /* Elevation (offset shadow, zero decorative halo) */
-  --shadow-overlay: 0 24px 48px -12px rgba(0, 0, 0, 0.9);
-  --shadow-toast: 0 14px 32px -8px rgba(0, 0, 0, 0.85);
+  /* Elevation */
+  --shadow-overlay: 0 24px 48px -12px rgba(3, 6, 12, 0.92);
+  --shadow-toast: 0 14px 32px -8px rgba(3, 6, 12, 0.88);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
