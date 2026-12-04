@@ -86,6 +86,36 @@ export const SITE_DATA = {
       repoUrl: null
     },
     {
+      id: "preto-lol-coaching",
+      featured: true,
+      title: "Preto Coaching",
+      domain: "preto18.github.io/preto-lol-coaching",
+      status: { es: "NUEVO", en: "NEW" },
+      summary: {
+        es: "Landing page de coaching para League of Legends enfocada en análisis de VODs, macrogame, control de oleadas y mentoría personalizada.",
+        en: "League of Legends coaching landing page focused on VOD reviews, macrogame, wave management, and personalized mentoring."
+      },
+      details: {
+        es: "Sitio web construido con TypeScript, HTML y CSS con estética oscura azul noche, dorado y cian, diseñado para presentar sesiones de análisis táctico y mejoras por minuto.",
+        en: "Web application built with TypeScript, HTML, and CSS in a dark midnight-navy, gold, and cyan aesthetic, designed to present tactical VOD breakdowns and mentoring."
+      },
+      highlights: {
+        es: [
+          "Análisis estructurado de VODs, timings y control de oleadas",
+          "Desarrollo en TypeScript desplegado en GitHub Pages",
+          "Estética oscura de alto contraste con acentos dorado y cian"
+        ],
+        en: [
+          "Structured VOD breakdowns, timings, and wave management",
+          "Built in TypeScript and deployed on GitHub Pages",
+          "High-contrast dark UI with gold and cyan accents"
+        ]
+      },
+      techs: ["TypeScript", "HTML", "CSS", "Git"],
+      liveUrl: "https://preto18.github.io/preto-lol-coaching/",
+      repoUrl: "https://github.com/Preto18/preto-lol-coaching"
+    },
+    {
       id: "npx-web",
       featured: false,
       title: "NPX",
@@ -133,7 +163,7 @@ export const SITE_DATA = {
       skipLink: "Ir al contenido principal",
       linksHeading: "Enlaces principales",
       projectsHeading: "Proyectos Destacados",
-      projectsHint: "comedor.eest1.edu.ar · NPX",
+      projectsHint: "comedor.eest1.edu.ar · Preto Coaching · NPX",
       techHeading: "Tecnologías",
       inspectProject: "Ver detalles",
       visitSite: "Visitar sitio",
@@ -153,7 +183,7 @@ export const SITE_DATA = {
       skipLink: "Skip to main content",
       linksHeading: "Main links",
       projectsHeading: "Featured Projects",
-      projectsHint: "comedor.eest1.edu.ar · NPX",
+      projectsHint: "comedor.eest1.edu.ar · Preto Coaching · NPX",
       techHeading: "Technologies",
       inspectProject: "Inspect details",
       visitSite: "Visit site",
