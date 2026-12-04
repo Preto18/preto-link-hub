@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <title>Preto — Desarrollador Web, C++ &amp; IA</title>
+    <meta
+      name="description"
+      content="Presentación personal de Preto: sitio web, portafolio, GitHub, email, proyectos destacados y stack tecnológico."
+    />
+    <meta property="og:title" content="Preto — Desarrollador Web, C++ &amp; IA" />
+    <meta
+      property="og:description"
+      content="Sitio web, portafolio, GitHub, email, proyectos destacados y tecnologías."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Cpath d='M8 21l6-5-6-5M16 22h8' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/line-spiral.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+  </head>
+  <body>
+    <div id="line-spiral-bg" class="line-spiral-container bg-spiral" aria-hidden="true"></div>
+    <a class="skip-link" id="skip-link" href="#main-content">Ir al contenido principal</a>
+
+    <div class="hub-shell">
+      <header class="hub-topbar">
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="icon-circle-btn"
+            id="share-btn"
+            aria-label="Compartir enlace de esta página"
+          >
+            <span id="share-icon"></span>
+          </button>
+          <button
+            type="button"
+            class="lang-pill-btn"
+            id="lang-toggle"
+            aria-label="Cambiar idioma"
+          >
+            <span data-lang="es" data-active="true">ES</span>
+            <span>/</span>
+            <span data-lang="en" data-active="false">EN</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="hub-main">
+        <section class="profile-hero" id="profile-hero" aria-label="Perfil"></section>
+
+        <section class="links-stack" aria-label="Enlaces principales">
+          <div class="links-list" id="links-list"></div>
+
+          <div class="projects-accordion">
+            <button
+              type="button"
+              class="pill-row accordion-trigger"
+              id="projects-toggle"
+              data-spotlight
+              aria-expanded="false"
+              aria-controls="projects-panel"
+            >
+              <span class="pill-icon" id="projects-folder-icon"></span>
+              <span class="pill-center">
+                <span class="pill-label" id="projects-heading">Proyectos Destacados</span>
+                <span class="pill-sub" id="projects-hint">comedor.eest1.edu.ar · NPX</span>
+              </span>
+              <span class="pill-trail accordion-chevron" id="projects-chevron-icon"></span>
+            </button>
+
+            <div class="projects-panel" id="projects-panel" hidden>
+              <div class="projects-drawer" id="projects-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="technologies" class="tech-section" aria-labelledby="tech-heading">
+          <h2 class="tech-heading" id="tech-heading">Tecnologías</h2>
+          <ul class="tech-dock" id="tech-dock"></ul>
+        </section>
+      </main>
+
+      <footer class="hub-footer">
+        <span id="footer-icon"></span>
+        <span id="footer-note">Preto · Argentina</span>
+      </footer>
+    </div>
+
+    <div class="modal-backdrop" id="project-modal" hidden>
+      <div
+        class="modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        tabindex="-1"
+      >
+        <div class="modal-header">
+          <div>
+            <span class="project-domain" id="modal-domain"></span>
+            <h2 class="modal-title" id="modal-title"></h2>
+          </div>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar ventana">
+            <span id="modal-close-icon"></span>
+          </button>
+        </div>
+
+        <p class="modal-desc" id="modal-details"></p>
+
+        <div>
+          <h3 class="modal-subheading" id="modal-highlights-heading"></h3>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+
+        <div>
+          <h3 class="modal-subheading" id="modal-stack-heading"></h3>
+          <ul class="project-tech-list" id="modal-techs"></ul>
+        </div>
+
+        <div class="project-actions" id="modal-actions"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-icon"></span>
+      <span id="toast-message"></span>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
